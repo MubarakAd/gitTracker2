@@ -8,17 +8,39 @@ export async function readDatabase() {
     const data = await fs.readFile(dataFile, 'utf-8');
     return JSON.parse(data);
   } catch (error) {
-    return { idNum: 0, projectIdNum: 0, metadata: {}, projectMetadata: {}, projects: {}, data: {} };
+    console.error('Error reading database:', error);
+    return { 
+      idNum: 0, 
+      projectIdNum: 0, 
+      metadata: {}, 
+      projectMetadata: {}, 
+      projects: {}, 
+      data: {} 
+    };
   }
 }
 
 export async function writeDatabase(content: any) {
-  await fs.writeFile(dataFile, JSON.stringify(content, null, 2));
+  try {
+    await fs.writeFile(dataFile, JSON.stringify(content, null, 2));
+  } catch (error) {
+    console.error('Error writing to database:', error);
+    throw error;
+  }
 }
 
 export async function appendGitData(newEntry: any) {
-  const db = await readDatabase();
-  const newId = (++db.idNum).toString();
-  db.data[newId] = newEntry;
-  await writeDatabase(db);
+  try {
+    const db = await readDatabase();
+    const newId = (++db.idNum).toString();
+    db.data[newId] = newEntry;
+    await writeDatabase(db);
+  } catch (error) {
+    console.error('Error appending git data:', error);
+    throw error;
+  }
+}
+
+export function normalizePath(projectPath: string): string {
+  return path.normalize(projectPath);
 }

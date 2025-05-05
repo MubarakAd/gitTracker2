@@ -19,29 +19,10 @@
       "path": 2
     },
     "projects": {
-      "3": {
-        "0": "3",
-        "1": "Git Data Collection",
-        "2": "/Users/User/OneDrive/Desktop/Practice/git-tracker/"
-      },
-      "4": {
-        "0": "Git-Project",
-        "1": "C:/Users/User/OneDrive/Desktop/Practice/git-tracker"
-      }
+      
     },
     "data": {
-      "1": {
-        "0": "1",
-        "1": "Git Data Collection",
-        "2": "main",
-        "3": "a411e612644015da3659f08bc5de13f9a511f5f3",
-        "4": "HEAD",
-        "5": "true",
-        "6": "191",
-        "7": "821",
-        "8": "7",
-        "9": "2025-04-25T20:50:19.624Z"
-      }
+      
     }
   }
   

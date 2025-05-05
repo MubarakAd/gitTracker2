@@ -9,10 +9,15 @@ let interval: NodeJS.Timeout | null = null;
 
 async function executeGitCommand(command: string, cwd: string) {
   try {
-    const { stdout } = await execAsync(command, { 
+    console.log(`Executing git command: ${command} in ${cwd}`);
+    const { stdout, stderr } = await execAsync(command, { 
       cwd,
-      shell: '/bin/bash'  // Explicitly use bash
+      shell: process.env.SHELL || '/bin/sh'  // Use system shell
     });
+    if (stderr) {
+      console.error(`Git command stderr: ${stderr}`);
+    }
+    console.log(`Git command stdout: ${stdout}`);
     return stdout.trim();
   } catch (error) {
     console.error(`Error executing git command '${command}' in ${cwd}:`, error);
@@ -30,13 +35,17 @@ export async function pollRepositories() {
         const [projectName, projectPath] = Object.values(projectData as { [key: string]: string }) as string[];
         const normalizedPath = normalizePath(projectPath);
 
-        console.log(`Polling project: ${projectName} at ${normalizedPath}`);
+        console.log(`\nPolling project: ${projectName} at ${normalizedPath}`);
 
         // Check if directory exists and is a git repository
         try {
-          await executeGitCommand('git rev-parse --is-inside-work-tree', normalizedPath);
+          const isGitRepo = await executeGitCommand('git rev-parse --is-inside-work-tree', normalizedPath);
+          if (!isGitRepo) {
+            console.error(`Directory ${normalizedPath} is not a git repository`);
+            continue;
+          }
         } catch (error) {
-          console.error(`Directory ${normalizedPath} is not a git repository`);
+          console.error(`Error checking git repository: ${error}`);
           continue;
         }
 
@@ -44,6 +53,12 @@ export async function pollRepositories() {
         const commit = await executeGitCommand('git log -1 --pretty=format:"%H|%s"', normalizedPath);
         const status = await executeGitCommand('git status --porcelain', normalizedPath);
         const diff = await executeGitCommand('git diff --shortstat', normalizedPath);
+
+        console.log('Git data collected:');
+        console.log('Branch:', branch);
+        console.log('Commit:', commit);
+        console.log('Status:', status);
+        console.log('Diff:', diff);
 
         const [commitHash, commitMessage] = commit.split('|');
         const match = diff.match(/(\d+) files changed(?:, (\d+) insertions\(\+\))?(?:, (\d+) deletions\(-\))?/);
@@ -64,7 +79,7 @@ export async function pollRepositories() {
           "9": new Date().toISOString(),
         };
         console.log(`Polled project ${projectName} at ${new Date().toISOString()}`);
-        console.log(gitData);
+        console.log('Git data to be stored:', gitData);
         await appendGitData(gitData);
       } catch (error) {
         console.error(`Error polling project ${projectId}:`, error);

@@ -12,7 +12,7 @@ async function executeGitCommand(command: string, cwd: string) {
     console.log(`Executing git command: ${command} in ${cwd}`);
     const { stdout, stderr } = await execAsync(command, { 
       cwd,
-      shell: process.env.SHELL || '/bin/sh'  // Use system shell
+      shell: '/usr/bin/bash'
     });
     if (stderr) {
       console.error(`Git command stderr: ${stderr}`);

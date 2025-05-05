@@ -7,6 +7,19 @@ import { readDatabase, appendGitData, normalizePath } from '../utils/fileStore';
 const execAsync = promisify(exec);
 let interval: NodeJS.Timeout | null = null;
 
+async function executeGitCommand(command: string, cwd: string) {
+  try {
+    const { stdout } = await execAsync(command, { 
+      cwd,
+      shell: '/bin/bash'  // Explicitly use bash
+    });
+    return stdout.trim();
+  } catch (error) {
+    console.error(`Error executing git command '${command}' in ${cwd}:`, error);
+    return '';
+  }
+}
+
 export async function pollRepositories() {
   try {
     const db = await readDatabase();
@@ -19,10 +32,18 @@ export async function pollRepositories() {
 
         console.log(`Polling project: ${projectName} at ${normalizedPath}`);
 
-        const { stdout: branch } = await execAsync('git rev-parse --abbrev-ref HEAD', { cwd: normalizedPath });
-        const { stdout: commit } = await execAsync('git log -1 --pretty=format:"%H|%s"', { cwd: normalizedPath });
-        const { stdout: status } = await execAsync('git status --porcelain', { cwd: normalizedPath });
-        const { stdout: diff } = await execAsync('git diff --shortstat', { cwd: normalizedPath });
+        // Check if directory exists and is a git repository
+        try {
+          await executeGitCommand('git rev-parse --is-inside-work-tree', normalizedPath);
+        } catch (error) {
+          console.error(`Directory ${normalizedPath} is not a git repository`);
+          continue;
+        }
+
+        const branch = await executeGitCommand('git rev-parse --abbrev-ref HEAD', normalizedPath);
+        const commit = await executeGitCommand('git log -1 --pretty=format:"%H|%s"', normalizedPath);
+        const status = await executeGitCommand('git status --porcelain', normalizedPath);
+        const diff = await executeGitCommand('git diff --shortstat', normalizedPath);
 
         const [commitHash, commitMessage] = commit.split('|');
         const match = diff.match(/(\d+) files changed(?:, (\d+) insertions\(\+\))?(?:, (\d+) deletions\(-\))?/);
@@ -33,10 +54,10 @@ export async function pollRepositories() {
         const gitData = {
           "0": projectId,
           "1": projectName,
-          "2": branch.trim(),
+          "2": branch,
           "3": commitHash,
           "4": commitMessage,
-          "5": status.trim().length > 0 ? "true" : "false",
+          "5": status.length > 0 ? "true" : "false",
           "6": insertions.toString(),
           "7": deletions.toString(),
           "8": filesChanged.toString(),

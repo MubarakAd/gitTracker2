@@ -32,14 +32,16 @@ export async function pollRepositories() {
 
     for (const [projectId, projectData] of Object.entries(projects)) {
       try {
-        const { name: projectName, path: projectPath } = projectData as { id: string; name: string; path: string };
-
+        const { name: projectName, path: projectPath } = projectData as {
+          id: string;
+          name: string;
+          path: string;
+        };
         const normalizedPath = normalizePath(projectPath);
-    
 
         console.log(`\nPolling project: ${projectName} at ${normalizedPath}`);
 
-        // Check if directory exists and is a git repository
+        // Ensure it's a git repo
         try {
           const isGitRepo = await executeGitCommand('git rev-parse --is-inside-work-tree', normalizedPath);
           if (!isGitRepo) {
@@ -50,27 +52,38 @@ export async function pollRepositories() {
           console.error(`Error checking git repository: ${error}`);
           continue;
         }
+
+        // Existing metadata
         const branch = await executeGitCommand('git rev-parse --abbrev-ref HEAD', normalizedPath);
         const commit = await executeGitCommand('git log -1 --pretty=format:"%H|%s"', normalizedPath);
         const status = await executeGitCommand('git status --porcelain', normalizedPath);
         const diff = await executeGitCommand('git diff --shortstat', normalizedPath);
 
-        // 🔥 NEW: Extra metadata
         const gitUserName = await executeGitCommand('git config user.name', normalizedPath);
         const gitUserEmail = await executeGitCommand('git config user.email', normalizedPath);
         const commitAuthor = await executeGitCommand('git log -1 --pretty=format:"%an"', normalizedPath);
         const commitAuthorEmail = await executeGitCommand('git log -1 --pretty=format:"%ae"', normalizedPath);
         const commitDate = await executeGitCommand('git log -1 --pretty=format:"%cd"', normalizedPath);
 
-        console.log('Git data collected:');
-        console.log('Branch:', branch);
-        console.log('Commit:', commit);
-        console.log('Status:', status);
-        console.log('Diff:', diff);
-        console.log('Git User:', gitUserName, `<${gitUserEmail}>`);
-        console.log('Commit Author:', commitAuthor, `<${commitAuthorEmail}>`);
-        console.log('Commit Date:', commitDate);
+        // 🔥 New: total commits
+        const totalCommits = await executeGitCommand('git rev-list --count HEAD', normalizedPath);
 
+        // 🔥 New: contributors
+        const contributorsRaw = await executeGitCommand('git shortlog -sne --all', normalizedPath);
+        const contributors = contributorsRaw.split('\n').map(line => {
+          const match = line.trim().match(/^(\d+)\s+(.+)\s+<(.+)>$/);
+          if (!match) return null;
+          return {
+            commits: parseInt(match[1]),
+            name: match[2],
+            email: match[3],
+          };
+        }).filter(Boolean);
+
+        // 🔥 New: tracker uptime
+        const trackerUptime = getTrackerUptime();
+
+        // Parse commit
         const [commitHash, commitMessage] = commit.split('|');
         const match = diff.match(/(\d+) files changed(?:, (\d+) insertions\(\+\))?(?:, (\d+) deletions\(-\))?/);
         const filesChanged = match ? parseInt(match[1]) : 0;
@@ -88,20 +101,21 @@ export async function pollRepositories() {
           deleted: deletions,
           changed: filesChanged,
           timeStamp: new Date().toISOString(),
-
-          // 🔥 NEW FIELDS
           gitUserName,
           gitUserEmail,
           commitAuthor,
           commitAuthorEmail,
           commitDate,
+          totalCommits: parseInt(totalCommits),
+          contributors,
+          trackerUptime,
         };
-        
+
         console.log(`Polled project ${projectName} at ${new Date().toISOString()}`);
         console.log('Git data to be stored:', gitData);
+
         await updateGitData(projectId, gitData);
 
-        (gitData);
       } catch (error) {
         console.error(`Error polling project ${projectId}:`, error);
       }
@@ -111,14 +125,28 @@ export async function pollRepositories() {
   }
 }
 
+
+let trackerStartTime: Date | null = null;
+
 export function startPolling(intervalMs: number) {
   console.log(`Starting git polling every ${intervalMs}ms`);
   stopPolling();
+
+  if (!trackerStartTime) {
+    trackerStartTime = new Date();
+  }
+
   interval = setInterval(() => {
     pollRepositories().catch(error => {
       console.error('Error in polling:', error);
     });
   }, intervalMs);
+}
+export function getTrackerUptime(): string {
+  if (!trackerStartTime) return "Tracker not started yet";
+  const diffMs = new Date().getTime() - trackerStartTime.getTime();
+  const hours = (diffMs / (1000 * 60 * 60)).toFixed(2); // elapsed hours
+  return `${hours} hours`;
 }
 
 export function stopPolling() {

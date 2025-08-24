@@ -2,7 +2,7 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import path from 'path';
 
-import { readDatabase, appendGitData, normalizePath } from '../utils/fileStore';
+import { readDatabase, updateGitData, normalizePath } from '../utils/fileStore';
 
 const execAsync = promisify(exec);
 let interval: NodeJS.Timeout | null = null;
@@ -32,8 +32,8 @@ export async function pollRepositories() {
 
     for (const [projectId, projectData] of Object.entries(projects)) {
       try {
-        const projectName = (projectData as any)["1"];
-        const projectPath = (projectData as any)["2"];
+        const { name: projectName, path: projectPath } = projectData as { id: string; name: string; path: string };
+
         const normalizedPath = normalizePath(projectPath);
     
 
@@ -69,20 +69,22 @@ export async function pollRepositories() {
         const deletions = match && match[3] ? parseInt(match[3]) : 0;
 
         const gitData = {
-          "0": projectId,
-          "1": projectName,
-          "2": branch,
-          "3": commitHash,
-          "4": commitMessage,
-          "5": status.length > 0 ? "true" : "false",
-          "6": insertions.toString(),
-          "7": deletions.toString(),
-          "8": filesChanged.toString(),
-          "9": new Date().toISOString(),
+          projectId,
+          name: projectName,
+          branch,
+          commit: commitHash,
+          message: commitMessage,
+          isDirty: status.length > 0,
+          inserted: insertions,
+          deleted: deletions,
+          changed: filesChanged,
+          timeStamp: new Date().toISOString(),
         };
+        
         console.log(`Polled project ${projectName} at ${new Date().toISOString()}`);
         console.log('Git data to be stored:', gitData);
-        await appendGitData(gitData);
+        await await updateGitData(projectId, gitData);
+        (gitData);
       } catch (error) {
         console.error(`Error polling project ${projectId}:`, error);
       }

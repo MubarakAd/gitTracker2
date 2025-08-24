@@ -29,17 +29,17 @@ export async function writeDatabase(content: any) {
   }
 }
 
-export async function appendGitData(newEntry: any) {
+export async function updateGitData(projectId: string, newEntry: any) {
   try {
     const db = await readDatabase();
-    const newId = (++db.idNum).toString();
-    db.data[newId] = newEntry;
+    db.data[projectId] = newEntry; // overwrite with latest status
     await writeDatabase(db);
   } catch (error) {
-    console.error('Error appending git data:', error);
+    console.error('Error updating git data:', error);
     throw error;
   }
 }
+
 
 export function normalizePath(projectPath: string): string {
   return path.normalize(projectPath);

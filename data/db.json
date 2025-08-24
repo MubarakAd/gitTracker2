@@ -16,22 +16,78 @@
   "projects": {
     "1": {
       "id": "1",
-      "name": "Child_Process",
+      "name": "Child_Process ",
       "path": "/home/mucrazy/Documents/Child_Process"
+    },
+    "2": {
+      "id": "1",
+      "name": "assosa-shop-backend ",
+      "path": "/home/mucrazy/Documents/assosa-shop-backend"
     }
   },
   "data": {
     "1": {
       "projectId": "1",
-      "name": "Child_Process",
-      "branch": "main",
-      "commit": "4b09eb53b42234d63d947a0dbe1b6d2b411a6fbe",
-      "message": "change poller.ts",
+      "name": "Child_Process ",
+      "branch": "test",
+      "commit": "6d4bd5942fe83a75cf2c49ee53cfd8dfaa608452",
+      "message": "test gobbez",
       "isDirty": true,
-      "inserted": 35,
-      "deleted": 170,
-      "changed": 3,
-      "timeStamp": "2025-08-24T12:52:26.246Z"
+      "inserted": 0,
+      "deleted": 0,
+      "changed": 0,
+      "timeStamp": "2025-08-24T21:40:08.874Z",
+      "gitUserName": "Mubarak",
+      "gitUserEmail": "mubaarakadem@gmail.com",
+      "commitAuthor": "Mubarak",
+      "commitAuthorEmail": "mubaarakadem@gmail.com",
+      "commitDate": "Mon Aug 25 00:39:11 2025 +0300",
+      "totalCommits": 18,
+      "contributors": [
+        {
+          "commits": 18,
+          "name": "Mubarak",
+          "email": "mubaarakadem@gmail.com"
+        }
+      ],
+      "trackerUptime": "0.09 hours"
+    },
+    "2": {
+      "projectId": "2",
+      "name": "assosa-shop-backend ",
+      "branch": "main",
+      "commit": "eeb6292c6c02cadbf4b27e0ff222407cc1251679",
+      "message": "t",
+      "isDirty": false,
+      "inserted": 0,
+      "deleted": 0,
+      "changed": 0,
+      "timeStamp": "2025-08-24T21:40:08.936Z",
+      "gitUserName": "Mubarak",
+      "gitUserEmail": "mubaarakadem@gmail.com",
+      "commitAuthor": "Mubarak",
+      "commitAuthorEmail": "mubaarakadem@gmail.com",
+      "commitDate": "Mon Aug 25 00:26:21 2025 +0300",
+      "totalCommits": 39,
+      "contributors": [
+        {
+          "commits": 31,
+          "name": "Mubarek Shikur",
+          "email": "manmuba90@gmail.com"
+        },
+        {
+          "commits": 6,
+          "name": "Mubarak",
+          "email": "mubaarakadem@gmail.com"
+        },
+        {
+          "commits": 2,
+          "name": "Mubarak Adem",
+          "email": "150241158+MubarakAd@users.noreply.github.com"
+        }
+      ],
+      "trackerUptime": "0.09 hours"
     }
-  }
+  },
+  "trackerStartTime": "2025-08-24T21:25:27.853Z"
 }

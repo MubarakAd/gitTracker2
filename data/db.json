@@ -16,22 +16,22 @@
   "projects": {
     "1": {
       "id": "1",
-      "name": "Child_Process",
+      "name": "Child_Process ",
       "path": "/home/mucrazy/Documents/Child_Process"
     }
   },
   "data": {
     "1": {
       "projectId": "1",
-      "name": "Child_Process",
-      "branch": "main",
-      "commit": "4b09eb53b42234d63d947a0dbe1b6d2b411a6fbe",
-      "message": "change poller.ts",
+      "name": "Child_Process ",
+      "branch": "test",
+      "commit": "e0e80cadf610ad49d76b8578ccbf79cd4b790c07",
+      "message": "fix some errors",
       "isDirty": true,
-      "inserted": 35,
-      "deleted": 170,
-      "changed": 3,
-      "timeStamp": "2025-08-24T12:52:26.246Z"
+      "inserted": 0,
+      "deleted": 0,
+      "changed": 0,
+      "timeStamp": "2025-08-24T12:54:26.352Z"
     }
   }
 }

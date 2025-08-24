@@ -25,18 +25,18 @@
       "projectId": "1",
       "name": "Child_Process ",
       "branch": "test",
-      "commit": "a23d91ce2c762ce648b2b1f54fb556eaf4c4ad39",
-      "message": "add test branch",
+      "commit": "c06199a9e7199ac143445cb710b406bc7c4a51c0",
+      "message": "make it to poll also username",
       "isDirty": true,
-      "inserted": 30,
-      "deleted": 8,
+      "inserted": 9,
+      "deleted": 7,
       "changed": 2,
-      "timeStamp": "2025-08-24T13:06:32.684Z",
+      "timeStamp": "2025-08-24T13:12:28.028Z",
       "gitUserName": "Mubarak",
       "gitUserEmail": "mubaarakadem@gmail.com",
       "commitAuthor": "Mubarak",
       "commitAuthorEmail": "mubaarakadem@gmail.com",
-      "commitDate": "Sun Aug 24 15:54:40 2025 +0300"
+      "commitDate": "Sun Aug 24 16:06:59 2025 +0300"
     }
   }
 }

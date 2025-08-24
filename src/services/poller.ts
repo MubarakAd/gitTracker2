@@ -76,7 +76,9 @@ export async function pollRepositories() {
         const filesChanged = match ? parseInt(match[1]) : 0;
         const insertions = match && match[2] ? parseInt(match[2]) : 0;
         const deletions = match && match[3] ? parseInt(match[3]) : 0;
-
+        console.log('filesChanged:', filesChanged);
+        console.log('insertions:', insertions);
+        console.log('deletions:', deletions);
         const gitData = {
           projectId,
           name: projectName,

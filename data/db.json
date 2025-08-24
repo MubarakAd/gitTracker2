@@ -30,27 +30,27 @@
       "projectId": "1",
       "name": "Child_Process ",
       "branch": "test",
-      "commit": "21629967de93e10e46100a137e752c76b6ef6332",
-      "message": "Update db.json with latest git tracking fields",
+      "commit": "6d4bd5942fe83a75cf2c49ee53cfd8dfaa608452",
+      "message": "test gobbez",
       "isDirty": true,
-      "inserted": 102,
-      "deleted": 23,
-      "changed": 2,
-      "timeStamp": "2025-08-24T21:38:53.799Z",
+      "inserted": 0,
+      "deleted": 0,
+      "changed": 0,
+      "timeStamp": "2025-08-24T21:40:08.874Z",
       "gitUserName": "Mubarak",
       "gitUserEmail": "mubaarakadem@gmail.com",
       "commitAuthor": "Mubarak",
       "commitAuthorEmail": "mubaarakadem@gmail.com",
-      "commitDate": "Sun Aug 24 16:18:36 2025 +0300",
-      "totalCommits": 17,
+      "commitDate": "Mon Aug 25 00:39:11 2025 +0300",
+      "totalCommits": 18,
       "contributors": [
         {
-          "commits": 17,
+          "commits": 18,
           "name": "Mubarak",
           "email": "mubaarakadem@gmail.com"
         }
       ],
-      "trackerUptime": "0.07 hours"
+      "trackerUptime": "0.09 hours"
     },
     "2": {
       "projectId": "2",
@@ -62,7 +62,7 @@
       "inserted": 0,
       "deleted": 0,
       "changed": 0,
-      "timeStamp": "2025-08-24T21:38:53.857Z",
+      "timeStamp": "2025-08-24T21:40:08.936Z",
       "gitUserName": "Mubarak",
       "gitUserEmail": "mubaarakadem@gmail.com",
       "commitAuthor": "Mubarak",
@@ -86,7 +86,7 @@
           "email": "150241158+MubarakAd@users.noreply.github.com"
         }
       ],
-      "trackerUptime": "0.07 hours"
+      "trackerUptime": "0.09 hours"
     }
   },
   "trackerStartTime": "2025-08-24T21:25:27.853Z"

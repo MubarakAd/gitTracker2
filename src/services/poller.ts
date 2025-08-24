@@ -12,7 +12,7 @@ async function executeGitCommand(command: string, cwd: string) {
     console.log(`Executing git command: ${command} in ${cwd}`);
     const { stdout, stderr } = await execAsync(command, { 
       cwd,
-      shell: '/usr/bin/bash'
+      shell: '/bin/bash'
     });
     if (stderr) {
       console.error(`Git command stderr: ${stderr}`);
@@ -32,8 +32,10 @@ export async function pollRepositories() {
 
     for (const [projectId, projectData] of Object.entries(projects)) {
       try {
-        const [projectName, projectPath] = Object.values(projectData as { [key: string]: string }) as string[];
+        const projectName = (projectData as any)["1"];
+        const projectPath = (projectData as any)["2"];
         const normalizedPath = normalizePath(projectPath);
+    
 
         console.log(`\nPolling project: ${projectName} at ${normalizedPath}`);
 
